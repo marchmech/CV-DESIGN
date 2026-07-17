@@ -232,7 +232,7 @@ const Home = () => {
             <p className="mt-6 text-lg text-neutral-500 max-w-lg leading-relaxed">{IDENTITY.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/work" className="btn-primary">View work <ArrowUpRight size={15} /></Link>
-              <Link to="/contact" className="btn-ghost">Contact me <ArrowRight size={15} /></Link>
+              <a href={`mailto:${IDENTITY.email}?subject=Let%27s%20work%20together&body=Hi%20Collins%2C%0A%0AI%27d%20love%20to%20chat%20about%20a%20project.%0A%0A`} className="btn-ghost">Contact me <ArrowRight size={15} /></a>
             </div>
             <div className="mt-10 flex items-center gap-6 text-xs text-neutral-500">
               <div className="flex items-center gap-1">{[...Array(5)].map((_,i)=>(<Star key={i} size={12} className="fill-[#F7A13B] text-[#F7A13B]"/>))}<span className="ml-2 font-medium text-neutral-700">5.0</span></div>

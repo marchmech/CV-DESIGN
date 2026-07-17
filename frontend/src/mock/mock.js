@@ -13,6 +13,7 @@ export const IDENTITY = {
 };
 
 export const NAV_LINKS = [
+  { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
   { label: 'Services', to: '/#services' },
   { label: 'Process', to: '/#process' },
