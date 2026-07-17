@@ -10,7 +10,37 @@ const ServiceIcon = ({ name }) => {
   return <Ic size={22} />;
 };
 
-const FeaturedCard = ({ w, index }) => {
+// Reusable phone frame for real screenshots
+const PhoneFrame = ({ src, className = '', style = {}, dark = true }) => (
+  <div
+    className={`relative rounded-[30px] ${dark ? 'bg-neutral-900' : 'bg-neutral-100 border border-neutral-200'} p-1.5 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.4)] ${className}`}
+    style={style}
+  >
+    <div className="absolute -top-px left-1/2 -translate-x-1/2 w-20 h-5 bg-neutral-900 rounded-b-xl z-10" />
+    <div className="rounded-[24px] overflow-hidden bg-black">
+      <img src={src} alt="Screen" className="w-full h-auto object-cover block" draggable={false} loading="lazy" />
+    </div>
+  </div>
+);
+
+// Phone triptych — used for real project mockups
+const PhoneTrio = ({ images, tint }) => (
+  <div className="relative h-[320px] md:h-[380px]">
+    <div className="absolute top-0 right-4 w-[130px] md:w-[150px] float-slow" style={{ transform: 'rotate(8deg)' }}>
+      <PhoneFrame src={images[0]} />
+    </div>
+    <div className="absolute top-8 left-4 w-[140px] md:w-[160px] float" style={{ transform: 'rotate(-6deg)' }}>
+      <PhoneFrame src={images[1]} />
+    </div>
+    <div className="absolute bottom-0 right-12 w-[150px] md:w-[170px] float-delay z-10" style={{ transform: 'rotate(-2deg)' }}>
+      <PhoneFrame src={images[2]} />
+    </div>
+    <div className="absolute inset-0 pointer-events-none rounded-[28px]" style={{ background: tint || 'transparent' }} />
+  </div>
+);
+
+const FeaturedCard = ({ w }) => {
+  // LaguPay (uses LAGUPAY_SCREENS object)
   if (w.variant === 'phones') {
     return (
       <div className="card p-8 md:p-10 lg:col-span-6 relative overflow-hidden card-hover">
@@ -27,113 +57,141 @@ const FeaturedCard = ({ w, index }) => {
             </div>
             <div className="mt-8"><Link to="/work" className="btn-primary">View case study <ArrowUpRight size={15} /></Link></div>
           </div>
-          <div className="relative h-64 md:h-72">
-            <div className="absolute top-0 right-4 w-40 rounded-[28px] bg-neutral-900 p-1.5 shadow-2xl float" style={{transform:'rotate(6deg)'}}>
-              <img src={LAGUPAY_SCREENS.dashboard} alt="LaguPay" className="rounded-[22px]" />
-            </div>
-            <div className="absolute bottom-0 -left-2 w-44 rounded-[28px] bg-neutral-900 p-1.5 shadow-2xl float-delay" style={{transform:'rotate(-4deg)'}}>
-              <img src={LAGUPAY_SCREENS.cards} alt="LaguPay Cards" className="rounded-[22px]" />
-            </div>
-          </div>
+          <PhoneTrio images={[LAGUPAY_SCREENS.dashboard, LAGUPAY_SCREENS.password, LAGUPAY_SCREENS.cards]} />
         </div>
       </div>
     );
   }
 
-  if (w.variant === 'dashboard') {
+  // Loopdesk — dark backdrop with real phones
+  if (w.variant === 'phones-dark') {
     return (
-      <div className="card p-8 md:p-10 lg:col-span-6 card-hover relative overflow-hidden">
-        <span className="chip">{w.category}</span>
-        <h3 className="section-title mt-5">{w.title}</h3>
-        <p className="text-neutral-500 mt-1">{w.subtitle}</p>
-        <div className="mt-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 relative">
-          <div className="flex items-center gap-1.5 mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" /><span className="w-2.5 h-2.5 rounded-full bg-neutral-300" /><span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-            <span className="ml-2 text-[11px] text-neutral-400">app.loopdesk.io/analytics</span>
+      <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #0F0B1E 0%, #1A1233 100%)', color: '#fff' }}>
+        <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(108,76,241,0.45), transparent 70%)' }} />
+        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+          <div>
+            <span className="chip !bg-white/10 !text-neutral-200 !border-white/10">{w.category}</span>
+            <h3 className="section-title mt-5">{w.title}</h3>
+            <p className="text-neutral-400 mt-1">{w.subtitle}</p>
+            <p className="mt-6 text-sm text-neutral-300 leading-relaxed max-w-sm">{w.solution}</p>
+            <div className="mt-6 grid grid-cols-3 gap-3">
+              <div><p className="display text-2xl text-grad-p">$1.52M</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">ARR pipeline</p></div>
+              <div><p className="display text-2xl text-grad-p">31%</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Churn cut</p></div>
+              <div><p className="display text-2xl text-grad-p">6→1</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Tools unified</p></div>
+            </div>
+            <div className="mt-8"><Link to="/work" className="btn-grad">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
-          <div className="rounded-xl bg-white border border-neutral-200 p-4 grid grid-cols-3 gap-3">
-            <div>
-              <p className="text-[10px] uppercase tracking-widest text-neutral-500">MRR</p>
-              <p className="text-lg font-semibold mt-1">$292K</p>
-              <p className="text-[10px] text-emerald-600">+12.5%</p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-widest text-neutral-500">Churn Risk</p>
-              <p className="text-lg font-semibold mt-1">31%</p>
-              <p className="text-[10px] text-rose-500">-12.4%</p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-widest text-neutral-500">CPA</p>
-              <p className="text-lg font-semibold mt-1">$11.65</p>
-              <p className="text-[10px] text-emerald-600">-14%</p>
-            </div>
-            <div className="col-span-3 h-24 flex items-end gap-1">
-              {[30,45,50,65,55,72,68,85,90,78,88,95].map((h,i)=>(<div key={i} className="flex-1 rounded-t" style={{height:`${h}%`,background:i%3===0?'#6C4CF1':'#C7B8FB'}} />))}
-            </div>
-          </div>
+          <PhoneTrio images={w.images} />
         </div>
-        <p className="mt-6 text-sm text-neutral-600">{w.result}</p>
       </div>
     );
   }
 
-  if (w.variant === 'browser') {
+  // Halo — warm gradient with real phones
+  if (w.variant === 'phones-warm') {
     return (
-      <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg,#FEF0DB 0%, #E9E4FE 100%)' }}>
-        <span className="chip !bg-white/70">{w.category}</span>
-        <h3 className="section-title mt-5">{w.title}</h3>
-        <p className="text-neutral-700 mt-1">{w.subtitle}</p>
-        <div className="mt-8 rounded-2xl bg-white shadow-xl p-4">
-          <div className="flex items-center gap-1.5 mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-200" /><span className="w-2.5 h-2.5 rounded-full bg-neutral-200" /><span className="w-2.5 h-2.5 rounded-full bg-neutral-200" />
-          </div>
-          <div className="grid grid-cols-3 gap-3 text-[11px]">
-            <div className="rounded-lg border border-neutral-200 p-3">
-              <p className="uppercase tracking-widest text-neutral-500">Engagement</p>
-              <p className="text-lg font-semibold mt-1">3×</p>
+      <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg,#FEF6E6 0%, #FDE1C0 100%)' }}>
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(247,161,59,0.4), transparent 70%)' }} />
+        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+          <div>
+            <span className="chip !bg-white/80">{w.category}</span>
+            <h3 className="section-title mt-5">{w.title}</h3>
+            <p className="text-neutral-700 mt-1">{w.subtitle}</p>
+            <p className="mt-6 text-sm text-neutral-700 leading-relaxed max-w-sm">{w.solution}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {['Content strategy','Editorial','Paid + Organic','Community'].map(t => <span key={t} className="chip !bg-white/80">{t}</span>)}
             </div>
-            <div className="rounded-lg border border-neutral-200 p-3">
-              <p className="uppercase tracking-widest text-neutral-500">Revenue</p>
-              <p className="text-lg font-semibold mt-1">+23.5%</p>
-            </div>
-            <div className="rounded-lg border border-neutral-200 p-3">
-              <p className="uppercase tracking-widest text-neutral-500">ROI</p>
-              <p className="text-lg font-semibold mt-1">+18%</p>
-            </div>
+            <div className="mt-8"><Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
-          <div className="mt-3 grid grid-cols-4 gap-2">
-            {['Reels','Carousels','Shorts','Threads'].map((t,i)=>(
-              <div key={i} className="aspect-[3/4] rounded-lg" style={{background:`linear-gradient(135deg, ${i%2? '#6C4CF1':'#F7A13B'}, ${i%2? '#8B5CF6':'#FBBF24'})`, opacity:0.85}} />
-            ))}
-          </div>
+          <PhoneTrio images={w.images} />
         </div>
       </div>
     );
   }
 
-  if (w.variant === 'mono') {
+  // Quallo — mono/inclusive banking
+  if (w.variant === 'phones-mono') {
     return (
       <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: '#0A0A0A', color: '#fff' }}>
-        <span className="chip !bg-white/10 !text-neutral-300 !border-white/10">{w.category}</span>
-        <h3 className="section-title mt-5">{w.title}</h3>
-        <p className="text-neutral-400 mt-1">{w.subtitle}</p>
-        <div className="mt-10 flex items-end justify-between gap-4">
+        <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full" style={{ background: 'radial-gradient(circle, rgba(247,161,59,0.28), transparent 70%)' }} />
+        <div className="relative grid md:grid-cols-2 gap-6 items-end">
           <div>
-            <p className="display text-[10vw] md:text-[7vw] leading-none">Q<span className="text-grad-o">.</span></p>
-            <p className="mt-4 text-sm text-neutral-400 max-w-xs">{w.solution}</p>
+            <span className="chip !bg-white/10 !text-neutral-200 !border-white/10">{w.category}</span>
+            <h3 className="section-title mt-5">{w.title}<span className="text-grad-o">.</span></h3>
+            <p className="text-neutral-400 mt-1">{w.subtitle}</p>
+            <p className="mt-6 text-sm text-neutral-300 leading-relaxed max-w-sm">{w.solution}</p>
+            <div className="mt-6 grid grid-cols-3 gap-3">
+              <div><p className="display text-2xl">24</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-2xl">5</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Personas</p></div>
+              <div><p className="display text-2xl">8</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Core flows</p></div>
+            </div>
+            <div className="mt-8"><Link to="/work" className="btn-grad">Read research <ArrowUpRight size={15} /></Link></div>
           </div>
-          <div className="space-y-2">
-            {['SF Pro / Instrument','Token library v1.0','12 marketing templates'].map(t=>(
-              <div key={t} className="text-xs text-neutral-300 border border-white/10 rounded-full px-3 py-1.5">{t}</div>
-            ))}
-          </div>
+          <PhoneTrio images={w.images} />
         </div>
-        <div className="glow-purple w-64 h-64 -top-10 -right-10 opacity-40" />
       </div>
     );
   }
 
-  // editorial — photography
+  // ShukRentals — artifact preview
+  if (w.variant === 'artifact') {
+    return (
+      <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative">
+        <div className="glow-purple w-72 h-72 -top-16 -right-16" />
+        <div className="relative">
+          <span className="chip">{w.category}</span>
+          <h3 className="section-title mt-5">{w.title}<span className="text-grad-p">.</span></h3>
+          <p className="text-neutral-500 mt-1">{w.subtitle}</p>
+          <p className="mt-6 text-sm text-neutral-600 leading-relaxed max-w-lg">{w.solution}</p>
+          <div className="mt-8 grid grid-cols-3 gap-3">
+            {w.images.slice(0, 3).map((src, i) => (
+              <div key={i} className="rounded-2xl overflow-hidden border border-neutral-200 shadow-md aspect-[3/4] bg-neutral-50">
+                <img src={src} alt={`${w.title} artifact`} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <div><p className="display text-3xl text-grad-p">51</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-3xl text-grad-o">1</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Design system</p></div>
+            </div>
+            <Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // BodyGoal — artifact warm
+  if (w.variant === 'artifact-warm') {
+    return (
+      <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg,#FEF6E6 0%, #FFFFFF 100%)' }}>
+        <div className="glow-orange w-72 h-72 -bottom-16 -left-16" />
+        <div className="relative">
+          <span className="chip !bg-white/80">{w.category}</span>
+          <h3 className="section-title mt-5">{w.title}<span className="text-grad-o">.</span></h3>
+          <p className="text-neutral-700 mt-1">{w.subtitle}</p>
+          <p className="mt-6 text-sm text-neutral-700 leading-relaxed max-w-lg">{w.solution}</p>
+          <div className="mt-8 grid grid-cols-3 gap-3">
+            {w.images.slice(0, 3).map((src, i) => (
+              <div key={i} className="rounded-2xl overflow-hidden border border-neutral-200 shadow-md aspect-[3/4] bg-neutral-50">
+                <img src={src} alt={`${w.title} artifact`} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <div><p className="display text-3xl text-grad-o">26</p><p className="text-[10px] text-neutral-600 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-3xl text-grad-p">4</p><p className="text-[10px] text-neutral-600 mt-1 uppercase tracking-widest">Pillars</p></div>
+            </div>
+            <Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // editorial — photography (full width)
   return (
     <div className="card lg:col-span-12 card-hover overflow-hidden grid md:grid-cols-3">
       <div className="p-8 md:p-10 md:col-span-1">
