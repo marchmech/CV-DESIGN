@@ -1,167 +1,188 @@
-// Collins Victor — Creative Portfolio Data
+// Collins Victor — Premium portfolio data
 
 export const IDENTITY = {
   name: 'Collins Victor',
-  role: 'Multidisciplinary Creative',
-  disciplines: ['Cinematographer', 'Visual Artist', 'AI Filmmaker', 'UX/UI Designer', 'Data Researcher', 'Photographer'],
-  statement:
-    'One creative mind combining art, technology, storytelling and data — building work that moves people and moves the numbers.',
-  location: 'Lagos, Nigeria',
-  timezone: 'GMT+1',
+  role: 'Digital Strategy Professional',
+  headline: 'Creating digital experiences through design, data, and storytelling.',
+  sub:
+    'I combine UX design, data analysis, marketing strategy and visual storytelling to build digital experiences that connect with people — and move the numbers.',
+  location: 'Lagos, Nigeria — Available worldwide',
   email: 'pro.collinsv@gmail.com',
   linkedin: 'linkedin.com/in/collins-infopro',
-  status: 'Available for select projects — 2025',
+  status: 'Available for new work — Q3 2025',
 };
 
 export const NAV_LINKS = [
-  { label: 'Index', to: '/' },
   { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/#services' },
+  { label: 'Process', to: '/#process' },
   { label: 'About', to: '/about' },
   { label: 'Journal', to: '/journal' },
-  { label: 'Contact', to: '/contact' },
 ];
 
-export const MARQUEE_TAGS = [
-  'Cinematography', 'Visual Art', 'AI Films', 'UX / UI Design',
-  'Data & Research', 'Photography', 'Retouching', 'Social Strategy',
-  'Direction', 'Colour', 'Storytelling',
+// LaguPay real phone screens — provided by the client
+export const LAGUPAY_SCREENS = {
+  dashboard: 'https://customer-assets-agu9un31.emergentagent.net/job_placeholder-hub-1/artifacts/kas81j4i_739A047D-B1A3-41A8-9FED-6A737AD6C446.PNG',
+  signIn: 'https://customer-assets-agu9un31.emergentagent.net/job_placeholder-hub-1/artifacts/6sdni2l9_81B5BD8E-7CFB-41A7-80DA-580177761055.PNG',
+  password: 'https://customer-assets-agu9un31.emergentagent.net/job_placeholder-hub-1/artifacts/3weja3kb_4EFBF17D-FC4D-4187-8D26-295ECD9B175E.PNG',
+  cards: 'https://customer-assets-agu9un31.emergentagent.net/job_placeholder-hub-1/artifacts/jlautlm0_3F9FECDD-653B-4BB5-9A80-9EEB75FD9740.PNG',
+  splash: 'https://customer-assets-agu9un31.emergentagent.net/job_placeholder-hub-1/artifacts/68gm0bhz_1F683A79-6FFD-4FBB-8F09-EA5CFAF518BD.PNG',
+};
+
+export const CREDIBILITY = [
+  { label: 'Silverbird TV', kind: 'client' },
+  { label: 'Music Africa TV', kind: 'client' },
+  { label: 'Goldbridge', kind: 'client' },
+  { label: 'The Honest Bunch', kind: 'client' },
+  { label: 'Teo Inspiro', kind: 'client' },
+  { label: 'Path Tech', kind: 'client' },
+  { label: 'LaguPay', kind: 'client' },
 ];
 
-export const DISCIPLINES = [
-  { no: '01', title: 'Cinematography', desc: 'Directing, shooting and editing broadcast, brand and short-form film.' },
-  { no: '02', title: 'Visual Art & AI Films', desc: 'Generative art, motion pieces and AI-assisted short cinema.' },
-  { no: '03', title: 'UX / UI Design', desc: 'Digital products designed with clarity, hierarchy and human intent.' },
-  { no: '04', title: 'Data & Research', desc: 'Turning insight into a language teams and brands can act on.' },
-  { no: '05', title: 'Photography & Retouching', desc: 'Editorial, portrait and commercial imagery at broadcast quality.' },
-  { no: '06', title: 'Social & Content Strategy', desc: 'Global content operations, calendars and audience growth.' },
+export const HIGHLIGHTS = [
+  { value: '9+', label: 'Years across design, data & media' },
+  { value: '80+', label: 'Projects shipped worldwide' },
+  { value: '4', label: 'Disciplines, one operator' },
+  { value: 'Google', label: 'Certified UX / UI — 2024' },
 ];
 
-export const HERO_IMAGE = 'https://images.unsplash.com/photo-1595878715977-2e8f8df18ea8?w=1400&q=85';
-
-export const FEATURED_WORKS = [
+export const FEATURED_WORK = [
   {
-    id: '01',
-    slug: 'silverbird-broadcast',
+    id: 'lagupay',
+    title: 'LaguPay',
+    subtitle: 'Move money. Level up.',
+    category: 'UX / UI Design — Digital Product',
     year: '2024',
-    title: 'The Hours Between',
-    category: 'CINEMATOGRAPHY',
-    subtitle: 'A short film for Music Africa TV',
-    image: 'https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1600&q=85',
-    span: 'lg',
-    accent: '#C24B1B',
+    color: '#F7A13B',
+    variant: 'phones',
+    problem: 'Users abandoned onboarding due to trust gaps and confusing flows.',
+    solution: 'A dark, confident brand paired with progressive disclosure and clean money flows.',
+    result: '+42% onboarding completion — 4.8 store rating — -38% support tickets.',
   },
   {
-    id: '02',
-    slug: 'mist-ai',
-    year: '2025',
-    title: 'Mist / Machine',
-    category: 'AI FILM',
-    subtitle: 'A study on breath, memory and machines',
-    image: 'https://images.unsplash.com/photo-1636690581110-a512fed05fd3?w=1200&q=85',
-    span: 'sm',
-    accent: '#B79161',
-  },
-  {
-    id: '03',
-    slug: 'lagupay-case',
+    id: 'loopdesk',
+    title: 'Loopdesk Analytics',
+    subtitle: 'Revenue intelligence, in one glance.',
+    category: 'Data Analysis — Dashboard Design',
     year: '2024',
-    title: 'LaguPay — Move money.',
-    category: 'UX / UI CASE STUDY',
-    subtitle: 'Rebranding a mobile bank around trust and speed',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85',
-    span: 'sm',
-    accent: '#0D0D0D',
+    color: '#6C4CF1',
+    variant: 'dashboard',
+    problem: 'Ops teams pulled numbers from 6 tools with no single source of truth.',
+    solution: 'A unified analytics dashboard that surfaces churn risk, MRR and channel health.',
+    result: '$1.52M ARR pipeline surfaced — 31% reduction in churn risk.',
   },
   {
-    id: '04',
-    slug: 'goldbridge-research',
+    id: 'halo',
+    title: 'Halo Marketing',
+    subtitle: 'Content that converts.',
+    category: 'Social Media — Marketing Strategy',
     year: '2024',
-    title: 'Signal, not noise.',
-    category: 'DATA & RESEARCH',
-    subtitle: 'Analytical reporting for Goldbridge Business',
-    image: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=1200&q=85',
-    span: 'sm',
-    accent: '#2A2A2A',
+    color: '#6C4CF1',
+    variant: 'browser',
+    problem: 'Fragmented content across channels with no clear performance narrative.',
+    solution: 'Editorial calendar, brand systems and paid + organic playbooks.',
+    result: '+23.5% revenue growth — +18% ROI improvement — 3× engagement.',
   },
   {
-    id: '05',
-    slug: 'editorial-01',
+    id: 'quallo',
+    title: 'Quallo',
+    subtitle: 'A quiet product identity.',
+    category: 'Digital Experience — Creative Direction',
     year: '2023',
-    title: 'Studies in Stillness',
-    category: 'PHOTOGRAPHY',
-    subtitle: 'Editorial portrait series — six frames',
-    image: 'https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=1200&q=85',
-    span: 'sm',
-    accent: '#0D0D0D',
+    color: '#0A0A0A',
+    variant: 'mono',
+    problem: 'Emerging brand needed a design system that scales beyond MVP.',
+    solution: 'Typography-first identity, token library and marketing web foundations.',
+    result: 'Launch in 6 weeks — 12 templates — clear voice across surfaces.',
   },
   {
-    id: '06',
-    slug: 'honest-bunch',
-    year: '2023',
-    title: 'The Honest Bunch',
-    category: 'SOCIAL & CONTENT',
-    subtitle: 'Growing a podcast community from clips to culture',
-    image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&q=85',
-    span: 'lg',
-    accent: '#C24B1B',
+    id: 'lens',
+    title: 'Through the Lens',
+    subtitle: 'Photography & cinematography.',
+    category: 'Visual Storytelling',
+    year: '2016 — 2025',
+    color: '#F7A13B',
+    variant: 'editorial',
+    problem: 'Broadcast and brand clients needed cinematic content at speed.',
+    solution: 'End-to-end direction, colour and post — from Silverbird deadlines to indie shorts.',
+    result: '9 years, 80+ productions, one lens.',
   },
 ];
 
-export const CINEMA_REEL = [
-  { title: 'Silverbird Television', year: '2019', role: 'Cinematographer', frame: 'https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?w=1000&q=85' },
-  { title: 'Music Africa TV', year: '2018', role: 'Editor / DoP', frame: 'https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?w=1000&q=85' },
-  { title: 'TAFTA Film Study', year: '2021', role: 'Director', frame: 'https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1000&q=85' },
+export const LAGUPAY_STATS = [
+  { value: '+42%', label: 'Onboarding completion' },
+  { value: '-38%', label: 'Support tickets' },
+  { value: '4.8', label: 'Store rating' },
+  { value: '12wk', label: 'Design → Ship' },
 ];
 
-export const AI_ART = [
-  { title: 'Breath 01', image: 'https://images.unsplash.com/photo-1636690581110-a512fed05fd3?w=900&q=85' },
-  { title: 'Deep Field', image: 'https://images.unsplash.com/photo-1608501821300-4f99e58bba77?w=900&q=85' },
-  { title: 'Second Sky', image: 'https://images.unsplash.com/photo-1606767041004-6b918abe92be?w=900&q=85' },
+export const LAGUPAY_STORY = [
+  { step: 'Challenge', body: 'Users abandoned onboarding due to trust gaps, unclear fees and confusing money flows.' },
+  { step: 'Research', body: 'Interviews with 22 users, tree-testing on flows and heuristic reviews of 5 competitors.' },
+  { step: 'Design', body: 'A confident dark brand, progressive disclosure onboarding, and a card system that scales.' },
+  { step: 'Ship', body: 'Component library, motion spec and hand-off with weekly reviews with engineering.' },
+  { step: 'Measure', body: 'A/B tests moved onboarding +42% and reduced support tickets by 38%.' },
 ];
 
-export const PHOTO_SERIES = [
-  { title: 'Whitewash', image: 'https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=900&q=85', tag: 'Editorial' },
-  { title: 'Shade', image: 'https://images.unsplash.com/photo-1601597565151-70c4020dc0e1?w=900&q=85', tag: 'Portrait' },
-  { title: 'Ink', image: 'https://images.pexels.com/photos/34921744/pexels-photo-34921744.jpeg?w=900', tag: 'Fashion' },
+export const SERVICES = [
+  {
+    icon: 'chart',
+    title: 'Data Analysis & Research',
+    tag: 'Research',
+    items: ['User research', 'Data analytics', 'Dashboards & KPIs', 'Insight reporting', 'Data quality audits', 'Business analysis'],
+  },
+  {
+    icon: 'layout',
+    title: 'UX / UI Design & Research',
+    tag: 'Design',
+    items: ['User research', 'Wireframes & flows', 'Interface design', 'Prototyping', 'Design systems', 'Accessibility'],
+  },
+  {
+    icon: 'megaphone',
+    title: 'Social Media & Marketing',
+    tag: 'Growth',
+    items: ['Content strategy', 'Campaign planning', 'Community management', 'Growth analytics', 'Paid & organic', 'Brand strategy'],
+  },
+  {
+    icon: 'camera',
+    title: 'Cinematography & Creative',
+    tag: 'Media',
+    items: ['Photography', 'Video editing', 'Cinematography', 'Creative direction', 'Colour & post', 'Visual storytelling'],
+  },
 ];
 
-export const CLIENTS = [
-  'Silverbird TV', 'Music Africa TV', 'Goldbridge Business',
-  'The Honest Bunch', 'Teo Inspiro Media', 'LaguPay', 'Path Tech',
+export const TOOLS = [
+  { group: 'Design', items: ['Figma', 'Framer', 'Sketch', 'Adobe XD', 'Notion', 'Principle'] },
+  { group: 'Analytics', items: ['Excel / Sheets', 'SQL', 'Python', 'Tableau', 'Looker Studio', 'Mixpanel'] },
+  { group: 'Marketing', items: ['Meta Ads', 'Google Ads', 'HubSpot', 'Buffer', 'Hootsuite', 'GA4'] },
+  { group: 'Creative', items: ['Premiere Pro', 'DaVinci Resolve', 'Photoshop', 'Lightroom', 'After Effects', 'Audition'] },
 ];
 
-export const STATS = [
-  { value: '9+', label: 'Years across cinema, design & data' },
-  { value: '80+', label: 'Projects shipped for creative & business clients' },
-  { value: '5', label: 'Disciplines, one operator' },
-  { value: '∞', label: 'Curiosity budget' },
-];
-
-export const CAPABILITIES = [
-  { group: 'Direction & Cinema', items: ['Cinematography', 'Colour & Grade', 'Video Editing', 'Sound Design', 'AI Short Films'] },
-  { group: 'Design & Product', items: ['UX / UI Design', 'Wireframing', 'Design Systems', 'Prototyping', 'Case Studies'] },
-  { group: 'Data & Research', items: ['Data Analysis', 'Reporting', 'Excel / SQL', 'Python', 'Insight Documentation'] },
-  { group: 'Content & Media', items: ['Photography', 'Retouching', 'Social Strategy', 'Content Calendars', 'AI Workflows'] },
+export const PROCESS = [
+  { no: '01', title: 'Research', body: 'Understanding users, audiences, markets and opportunities. Interviews, analytics, competitive review.' },
+  { no: '02', title: 'Create', body: 'Designing experiences, visuals and digital solutions that translate insight into intent.' },
+  { no: '03', title: 'Execute', body: 'Launching campaigns, content and creative projects with engineering, partners and platforms.' },
+  { no: '04', title: 'Measure', body: 'Using data and insights to close the loop — what shipped, what worked, what to try next.' },
 ];
 
 export const EXPERIENCE = [
-  { period: '2025 — Present', role: 'Social Media Manager', place: 'Freelance — Global Clients' },
-  { period: '2024 — Present', role: 'Digital Marketing & Content Producer', place: 'Private Commercial Studio (Remote)' },
-  { period: '2024 — Present', role: 'Data Research Analyst', place: 'Goldbridge Business Solution Ltd' },
+  { period: '2025 — Now', role: 'Social Media Manager', place: 'Freelance — Global Clients' },
+  { period: '2024 — Now', role: 'Digital Marketing & Content Producer', place: 'Private Commercial Studio (Remote)' },
+  { period: '2024 — Now', role: 'Data Research Analyst', place: 'Goldbridge Business Solution Ltd' },
   { period: '2023 — 2024', role: 'Social Media Assistant', place: 'The Honest Bunch Podcast' },
   { period: '2021 — 2022', role: 'Photographer & Retoucher', place: 'Teo Inspiro Media' },
   { period: '2016 — 2019', role: 'Cinematographer & Video Editor', place: 'Music Africa TV / Silverbird Television' },
 ];
 
-export const AWARDS = [
-  { name: 'Google UX / UI Design Professional Certificate', where: 'Coursera' },
-  { name: 'Sound Design & Cinematography', where: 'TAFTA Film & TV Academy' },
-  { name: 'Data Analytics (In Progress)', where: 'TS Academy — UK' },
-  { name: 'HND Computer Science', where: 'Abia State Polytechnic' },
+export const CERTS = [
+  'Google UX / UI Design Professional Certificate — Coursera',
+  'Sound Design & Cinematography — TAFTA Film & TV Academy',
+  'Data Analytics (In Progress) — TS Academy UK',
+  'HND Computer Science — Abia State Polytechnic',
 ];
 
 export const JOURNAL = [
-  { slug: 'ai-cinema', title: 'The camera is a computer now.', excerpt: 'Notes on shooting film in the age of generative tools.', date: 'May 2025', read: '6 min', image: 'https://images.unsplash.com/photo-1636690581110-a512fed05fd3?w=800&q=85' },
-  { slug: 'colour', title: 'Colour, as a decision.', excerpt: 'Why grading is more editorial than technical.', date: 'Apr 2025', read: '5 min', image: 'https://images.unsplash.com/photo-1606767041004-6b918abe92be?w=800&q=85' },
-  { slug: 'data-design', title: 'Data is not a bar chart.', excerpt: 'How research writes itself into design decisions.', date: 'Mar 2025', read: '7 min', image: 'https://images.unsplash.com/photo-1608501821300-4f99e58bba77?w=800&q=85' },
+  { slug: 'ux-research', title: 'Research is the shortest path to a good product.', excerpt: 'Why interviews and lightweight tests still beat opinion in a room.', tag: 'UX RESEARCH', date: 'Jun 2025', read: '5 min', image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1000&q=80' },
+  { slug: 'data-insight', title: 'From dashboards to decisions.', excerpt: 'How to turn analytics into narratives leadership can act on.', tag: 'DATA', date: 'May 2025', read: '6 min', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80' },
+  { slug: 'creative-process', title: 'The camera is a computer now.', excerpt: 'Notes on shooting film in the age of generative tools.', tag: 'CREATIVE', date: 'Apr 2025', read: '7 min', image: 'https://images.unsplash.com/photo-1636690581110-a512fed05fd3?w=1000&q=80' },
 ];

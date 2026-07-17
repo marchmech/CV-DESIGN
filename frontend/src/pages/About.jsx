@@ -1,129 +1,128 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { IDENTITY, CAPABILITIES, EXPERIENCE, AWARDS } from '../mock/mock';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { IDENTITY, EXPERIENCE, CERTS, HIGHLIGHTS } from '../mock/mock';
 
 const About = () => {
   return (
-    <main className="cream-bg relative pt-32 md:pt-40">
-      {/* Intro */}
-      <section className="max-w-[1400px] mx-auto px-5 md:px-8 pb-16">
-        <div className="grid lg:grid-cols-12 gap-8 items-end">
+    <main className="bg-white pt-32 md:pt-40">
+      {/* Hero */}
+      <section className="max-w-[1280px] mx-auto px-5 md:px-6 pb-16">
+        <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow">About — Studio profile</p>
-            <h1 className="serif text-[14vw] md:text-[8vw] leading-[0.86] mt-4">
-              A creative <span className="italic-serif text-[#C24B1B]">operator.</span>
+            <div className="eyebrow">About — Studio profile</div>
+            <h1 className="display text-[15vw] md:text-[9vw] mt-6 tracking-tight">
+              Design. Data.<br /><span className="text-grad">Media.</span>
             </h1>
           </div>
           <div className="lg:col-span-4">
-            <p className="text-lg text-neutral-700 leading-relaxed">
-              Collins Victor is a Lagos-based multidisciplinary creative building work at the intersection of
-              <span className="italic-serif"> film, design, data</span> and generative art. Nine years across broadcast, brand and independent studios.
+            <p className="text-lg text-neutral-500 leading-relaxed">
+              I&rsquo;m a Digital Strategy Professional building work at the intersection of <span className="text-neutral-900 font-medium">UX design, data analytics, marketing strategy</span> and visual storytelling.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16 border-y border-neutral-900/10">
+      {/* Stats */}
+      <section className="max-w-[1280px] mx-auto px-5 md:px-6 pb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {HIGHLIGHTS.map((h, i) => (
+            <div key={i} className="card p-6">
+              <p className="display text-4xl md:text-5xl">{h.value === 'Google' ? <span className="text-grad-p text-3xl">{h.value}</span> : h.value}</p>
+              <p className="mt-2 text-sm text-neutral-500">{h.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Approach */}
+      <section className="py-16 border-y border-neutral-100 bg-neutral-50">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-6">
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4"><div className="eyebrow">Approach</div></div>
+            <div className="lg:col-span-8">
+              <p className="section-title">
+                Every good project starts as a <span className="text-grad-p">conversation</span> — between craft and code, image and data, story and system. My job is to hold both at once.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portrait & Bio */}
+      <section className="py-24 max-w-[1280px] mx-auto px-5 md:px-6">
         <div className="grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Philosophy</p>
-            <p className="mono text-xs text-neutral-500 mt-2">How the studio thinks.</p>
-          </div>
-          <div className="lg:col-span-8">
-            <p className="serif text-3xl md:text-5xl leading-[1.1]">
-              &ldquo;Every good project starts as a <span className="italic-serif text-[#C24B1B]">conversation</span> —
-              between craft and code, image and data, story and system. The role of the studio is to hold both at once.&rdquo;
-            </p>
-            <p className="mono text-xs uppercase tracking-widest mt-8 text-neutral-500">— CV, working notes, 2024</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16">
-        <div className="mb-10">
-          <p className="eyebrow">Capabilities</p>
-          <h2 className="serif text-4xl md:text-6xl mt-3">What the studio makes.</h2>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CAPABILITIES.map((g) => (
-            <div key={g.group} className="p-6 border border-neutral-900/10 rounded-2xl bg-white/40 backdrop-blur">
-              <p className="mono text-[10px] uppercase tracking-widest text-neutral-500">{g.group}</p>
-              <ul className="mt-4 space-y-2">
-                {g.items.map((it) => (
-                  <li key={it} className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 size={14} className="text-[#C24B1B]" /> {it}
-                  </li>
-                ))}
-              </ul>
+          <div className="lg:col-span-5">
+            <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] border border-neutral-200 bg-neutral-50">
+              <img src="https://images.pexels.com/photos/15665459/pexels-photo-15665459.jpeg?w=900" alt="Collins Victor" className="w-full h-full object-cover" />
+              <div className="absolute bottom-4 left-4 glass rounded-full px-3 py-1.5 text-xs">
+                <span className="font-medium">Collins Victor</span> — Lagos, NG
+              </div>
             </div>
-          ))}
+          </div>
+          <div className="lg:col-span-7">
+            <div className="eyebrow">Bio</div>
+            <h2 className="section-title mt-4">A short story about a <span className="text-grad-o">curious</span> operator.</h2>
+            <div className="mt-6 space-y-4 text-neutral-600 text-lg leading-relaxed">
+              <p>I started behind a camera in 2016 — lighting sets, running edits, and directing broadcast pieces for Silverbird Television and Music Africa TV. Along the way I fell in love with the invisible craft of research: understanding why an audience clicked here and abandoned there.</p>
+              <p>Today, I split my time between UX/UI design (Google-certified), data analytics for business teams, marketing strategy for founder-led brands, and cinematic content production. What ties it all together is a bias toward <em>evidence</em> — shipping work that can be measured, defended and improved.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-primary">Work with me <ArrowUpRight size={15} /></Link>
+              <a href="#" className="btn-ghost">Download CV</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Experience Timeline */}
-      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16">
-        <div className="mb-10">
-          <p className="eyebrow">Experience</p>
-          <h2 className="serif text-4xl md:text-6xl mt-3">A quick <span className="italic-serif text-[#C24B1B]">timeline.</span></h2>
+      {/* Experience */}
+      <section className="py-16 max-w-[1280px] mx-auto px-5 md:px-6">
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <div className="eyebrow">Experience</div>
+            <h2 className="section-title mt-4">Where I&rsquo;ve worked.</h2>
+          </div>
         </div>
-        <div className="border-t border-neutral-900/10">
+        <div className="border-t border-neutral-200">
           {EXPERIENCE.map((e, i) => (
-            <div key={i} className="grid md:grid-cols-12 gap-6 py-6 border-b border-neutral-900/10 group">
-              <p className="md:col-span-2 mono text-xs uppercase tracking-widest text-neutral-500 pt-1">{e.period}</p>
-              <p className="md:col-span-6 serif text-2xl md:text-4xl">{e.role}</p>
-              <p className="md:col-span-3 text-neutral-700">{e.place}</p>
-              <span className="md:col-span-1 flex md:justify-end">
-                <ArrowUpRight size={20} className="text-neutral-400 group-hover:text-[#C24B1B] transition" />
-              </span>
+            <div key={i} className="grid md:grid-cols-12 gap-4 py-6 border-b border-neutral-200 group">
+              <p className="md:col-span-3 text-sm text-neutral-500">{e.period}</p>
+              <p className="md:col-span-5 text-xl md:text-2xl font-medium tracking-tight">{e.role}</p>
+              <p className="md:col-span-3 text-neutral-500">{e.place}</p>
+              <span className="md:col-span-1 flex md:justify-end"><ArrowUpRight size={18} className="text-neutral-400 group-hover:text-[#6C4CF1] transition" /></span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Education & Awards */}
-      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16 grid lg:grid-cols-2 gap-10">
-        <div>
-          <p className="eyebrow">Education &amp; certifications</p>
-          <h2 className="serif text-4xl md:text-5xl mt-3 mb-6">Always <span className="italic-serif text-[#C24B1B]">studying.</span></h2>
-          <ul className="space-y-4">
-            {AWARDS.map((a) => (
-              <li key={a.name} className="flex items-start justify-between gap-4 border-b border-neutral-900/10 pb-4">
-                <div>
-                  <p className="serif text-xl md:text-2xl">{a.name}</p>
-                  <p className="mono text-[10px] uppercase tracking-widest text-neutral-500 mt-1">{a.where}</p>
-                </div>
-                <ArrowUpRight size={16} className="text-neutral-400 mt-2" />
+      {/* Certifications */}
+      <section className="py-16 max-w-[1280px] mx-auto px-5 md:px-6">
+        <div className="grid lg:grid-cols-2 gap-8">
+          <div>
+            <div className="eyebrow">Education &amp; certifications</div>
+            <h2 className="section-title mt-4">Always <span className="text-grad-p">studying.</span></h2>
+          </div>
+          <ul className="space-y-3">
+            {CERTS.map((c) => (
+              <li key={c} className="card p-5 flex items-start gap-3">
+                <Check size={18} className="text-[#6C4CF1] mt-0.5" />
+                <span className="text-neutral-800">{c}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="relative rounded-3xl overflow-hidden bg-[#0D0D0D] text-[#F3EEE4] p-8 md:p-12">
-          <div className="aurora opacity-30" />
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 max-w-[1280px] mx-auto px-5 md:px-6">
+        <div className="card p-10 md:p-14 relative overflow-hidden flex flex-wrap items-center justify-between gap-6">
+          <div className="glow-orange w-96 h-96 -top-20 -right-20" />
           <div className="relative">
-            <p className="eyebrow !text-neutral-500">Now</p>
-            <h3 className="serif text-3xl md:text-5xl mt-3">Currently open for cinema, design &amp; research projects.</h3>
-            <p className="mt-6 text-neutral-400 max-w-md">Booking select engagements for 2025 — commercial, editorial and independent.</p>
-            <ul className="mt-8 space-y-2 text-sm">
-              {[
-                'Cinematography &amp; direction',
-                'AI short film production',
-                'End-to-end UX / UI case studies',
-                'Data reporting &amp; research retainers',
-              ].map((s) => (
-                <li key={s} className="flex items-center gap-3">
-                  <span className="w-6 h-[1px] bg-[#E88A5A]" />
-                  <span dangerouslySetInnerHTML={{ __html: s }} />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E88A5A] text-[#0D0D0D] rounded-full px-6 py-3 hover:bg-[#F3EEE4] transition text-sm font-medium">Start a project <ArrowRight size={14} /></Link>
-              <a href={`mailto:${IDENTITY.email}`} className="inline-flex items-center gap-2 border border-[#F3EEE4]/30 rounded-full px-6 py-3 text-sm">Email direct <ArrowUpRight size={14} /></a>
-            </div>
+            <div className="eyebrow">Available for 2025</div>
+            <h3 className="section-title mt-3">Have a project in mind?</h3>
+            <p className="text-neutral-500 mt-2">I reply to briefs within 48 hours.</p>
           </div>
+          <Link to="/contact" className="relative btn-grad">Start a conversation <ArrowUpRight size={15} /></Link>
         </div>
       </section>
     </main>
