@@ -1,91 +1,129 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { ABOUT_PORTRAIT, EXPERTISE, TOOLS, EXPERIENCE } from '../mock/mock';
+import { ArrowUpRight, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { IDENTITY, CAPABILITIES, EXPERIENCE, AWARDS } from '../mock/mock';
 
 const About = () => {
   return (
-    <main className="aura-bg">
-      <section className="max-w-7xl mx-auto px-5 md:px-8 pt-14 pb-16">
-        <div className="flex items-center gap-2 text-xs tracking-[0.25em] text-violet-600 dark:text-violet-400 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-violet-500" /> ABOUT ME
-        </div>
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h1 className="text-5xl md:text-7xl font-extrabold leading-[0.95] text-neutral-900 dark:text-white">
-              Designing with <span className="gradient-text">purpose.</span><br />
-              Building with <span className="gradient-text">intention.</span>
+    <main className="cream-bg relative pt-32 md:pt-40">
+      {/* Intro */}
+      <section className="max-w-[1400px] mx-auto px-5 md:px-8 pb-16">
+        <div className="grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <p className="eyebrow">About — Studio profile</p>
+            <h1 className="serif text-[14vw] md:text-[8vw] leading-[0.86] mt-4">
+              A creative <span className="italic-serif text-[#C24B1B]">operator.</span>
             </h1>
-            <p className="mt-6 text-lg text-neutral-600 dark:text-neutral-300 max-w-xl leading-relaxed">
-              I&rsquo;m Collins Victor — a Product Designer and data enthusiast passionate about building products that are not only beautiful, but effective and impactful for the businesses that use them.
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-lg text-neutral-700 leading-relaxed">
+              Collins Victor is a Lagos-based multidisciplinary creative building work at the intersection of
+              <span className="italic-serif"> film, design, data</span> and generative art. Nine years across broadcast, brand and independent studios.
             </p>
-            <ul className="mt-6 space-y-2 text-neutral-700 dark:text-neutral-300">
-              <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-violet-600" /> 3+ Years of Experience</li>
-              <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-violet-600" /> 15+ Projects Completed</li>
-              <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-violet-600" /> 5+ Industries Served</li>
-              <li className="flex items-center gap-2"><CheckCircle2 size={16} className="text-violet-600" /> 100% Client Satisfaction</li>
-            </ul>
-            <div className="mt-8 flex gap-3">
-              <Link to="/contact" className="gradient-btn inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full text-sm font-semibold">
-                Let&rsquo;s talk
-                <span className="w-7 h-7 rounded-full bg-white/25 flex items-center justify-center"><ArrowRight size={14} /></span>
-              </Link>
-              <a href="#" className="inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full text-sm font-semibold bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
-                Download resume
-              </a>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2rem]" style={{ background: 'radial-gradient(60% 60% at 50% 30%, rgba(196,148,255,0.35) 0%, rgba(240,153,92,0.15) 60%, transparent 100%)' }} />
-            <img src={ABOUT_PORTRAIT} alt="Collins Victor" className="relative rounded-[2rem] w-full max-w-md mx-auto object-cover aspect-[4/5] shadow-2xl" />
           </div>
         </div>
       </section>
 
-      {/* EXPERTISE */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 py-16 grid md:grid-cols-2 gap-14">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-900 dark:text-white mb-8">Expertise</h2>
-          <div className="space-y-5">
-            {EXPERTISE.map((e) => (
-              <div key={e.label}>
-                <div className="flex justify-between text-sm font-semibold">
-                  <span className="text-neutral-800 dark:text-neutral-200">{e.label}</span>
-                  <span className="text-neutral-500">{e.value}%</span>
-                </div>
-                <div className="mt-2 h-1.5 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
-                  <div className="h-full rounded-full" style={{ width: `${e.value}%`, background: 'linear-gradient(90deg,#7C5CE6,#F0995C)' }} />
-                </div>
-              </div>
-            ))}
+      {/* Philosophy */}
+      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16 border-y border-neutral-900/10">
+        <div className="grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">Philosophy</p>
+            <p className="mono text-xs text-neutral-500 mt-2">How the studio thinks.</p>
           </div>
-        </div>
-        <div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-900 dark:text-white mb-8">Tools I Use</h2>
-          <div className="grid grid-cols-4 sm:grid-cols-6 gap-4">
-            {TOOLS.map((t) => (
-              <div key={t.name} title={t.name} className="aspect-square rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center hover-lift">
-                <span className="text-lg font-bold" style={{ color: t.color }}>{t.letter}</span>
-              </div>
-            ))}
+          <div className="lg:col-span-8">
+            <p className="serif text-3xl md:text-5xl leading-[1.1]">
+              &ldquo;Every good project starts as a <span className="italic-serif text-[#C24B1B]">conversation</span> —
+              between craft and code, image and data, story and system. The role of the studio is to hold both at once.&rdquo;
+            </p>
+            <p className="mono text-xs uppercase tracking-widest mt-8 text-neutral-500">— CV, working notes, 2024</p>
           </div>
         </div>
       </section>
 
-      {/* EXPERIENCE */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 py-16">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-900 dark:text-white mb-10">Experience</h2>
-        <div className="space-y-4">
-          {EXPERIENCE.map((e, i) => (
-            <div key={i} className="card-soft rounded-2xl p-6 grid md:grid-cols-3 gap-4 hover-lift">
-              <p className="text-sm font-semibold text-violet-600">{e.period}</p>
-              <div>
-                <p className="font-bold text-neutral-900 dark:text-white">{e.title}</p>
-                <p className="text-sm text-neutral-500">{e.company}</p>
-              </div>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">{e.desc}</p>
+      {/* Capabilities */}
+      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16">
+        <div className="mb-10">
+          <p className="eyebrow">Capabilities</p>
+          <h2 className="serif text-4xl md:text-6xl mt-3">What the studio makes.</h2>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CAPABILITIES.map((g) => (
+            <div key={g.group} className="p-6 border border-neutral-900/10 rounded-2xl bg-white/40 backdrop-blur">
+              <p className="mono text-[10px] uppercase tracking-widest text-neutral-500">{g.group}</p>
+              <ul className="mt-4 space-y-2">
+                {g.items.map((it) => (
+                  <li key={it} className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 size={14} className="text-[#C24B1B]" /> {it}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Experience Timeline */}
+      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16">
+        <div className="mb-10">
+          <p className="eyebrow">Experience</p>
+          <h2 className="serif text-4xl md:text-6xl mt-3">A quick <span className="italic-serif text-[#C24B1B]">timeline.</span></h2>
+        </div>
+        <div className="border-t border-neutral-900/10">
+          {EXPERIENCE.map((e, i) => (
+            <div key={i} className="grid md:grid-cols-12 gap-6 py-6 border-b border-neutral-900/10 group">
+              <p className="md:col-span-2 mono text-xs uppercase tracking-widest text-neutral-500 pt-1">{e.period}</p>
+              <p className="md:col-span-6 serif text-2xl md:text-4xl">{e.role}</p>
+              <p className="md:col-span-3 text-neutral-700">{e.place}</p>
+              <span className="md:col-span-1 flex md:justify-end">
+                <ArrowUpRight size={20} className="text-neutral-400 group-hover:text-[#C24B1B] transition" />
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Education & Awards */}
+      <section className="max-w-[1400px] mx-auto px-5 md:px-8 py-16 grid lg:grid-cols-2 gap-10">
+        <div>
+          <p className="eyebrow">Education &amp; certifications</p>
+          <h2 className="serif text-4xl md:text-5xl mt-3 mb-6">Always <span className="italic-serif text-[#C24B1B]">studying.</span></h2>
+          <ul className="space-y-4">
+            {AWARDS.map((a) => (
+              <li key={a.name} className="flex items-start justify-between gap-4 border-b border-neutral-900/10 pb-4">
+                <div>
+                  <p className="serif text-xl md:text-2xl">{a.name}</p>
+                  <p className="mono text-[10px] uppercase tracking-widest text-neutral-500 mt-1">{a.where}</p>
+                </div>
+                <ArrowUpRight size={16} className="text-neutral-400 mt-2" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative rounded-3xl overflow-hidden bg-[#0D0D0D] text-[#F3EEE4] p-8 md:p-12">
+          <div className="aurora opacity-30" />
+          <div className="relative">
+            <p className="eyebrow !text-neutral-500">Now</p>
+            <h3 className="serif text-3xl md:text-5xl mt-3">Currently open for cinema, design &amp; research projects.</h3>
+            <p className="mt-6 text-neutral-400 max-w-md">Booking select engagements for 2025 — commercial, editorial and independent.</p>
+            <ul className="mt-8 space-y-2 text-sm">
+              {[
+                'Cinematography &amp; direction',
+                'AI short film production',
+                'End-to-end UX / UI case studies',
+                'Data reporting &amp; research retainers',
+              ].map((s) => (
+                <li key={s} className="flex items-center gap-3">
+                  <span className="w-6 h-[1px] bg-[#E88A5A]" />
+                  <span dangerouslySetInnerHTML={{ __html: s }} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-[#E88A5A] text-[#0D0D0D] rounded-full px-6 py-3 hover:bg-[#F3EEE4] transition text-sm font-medium">Start a project <ArrowRight size={14} /></Link>
+              <a href={`mailto:${IDENTITY.email}`} className="inline-flex items-center gap-2 border border-[#F3EEE4]/30 rounded-full px-6 py-3 text-sm">Email direct <ArrowUpRight size={14} /></a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
