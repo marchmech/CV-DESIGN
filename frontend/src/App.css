@@ -1,0 +1,4 @@
+.App { min-height: 100vh; }
+
+/* remove default create-react-app header centering */
+.App-header, .App-logo, .App-link { all: unset; }
