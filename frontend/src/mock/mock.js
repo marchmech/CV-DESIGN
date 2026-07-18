@@ -97,8 +97,8 @@ export const FEATURED_WORK = [
     variant: 'phones-mono',
     images: ['/projects/quallo/01.jpg','/projects/quallo/02.jpg','/projects/quallo/03.jpg'],
     problem: 'Traditional Nigerian banking failed unbanked, informal and low-literacy users.',
-    solution: 'A complete 24-document UX research system for an inclusive Nigerian digital bank.',
-    result: '24 research artifacts — 5 personas — 8 primary flows — production-ready.',
+    solution: 'A 7-document UX research system for an inclusive Nigerian digital bank.',
+    result: '7 research artifacts — 5 personas — 8 primary flows — production-ready.',
   },
   {
     id: 'shukrentals',
@@ -110,8 +110,8 @@ export const FEATURED_WORK = [
     variant: 'artifact',
     images: ['/projects/shukrentals/overview.jpg','/projects/shukrentals/system.jpg','/projects/shukrentals/dashboard.jpg'],
     problem: 'Rental marketplaces suffered from broken trust loops and category chaos.',
-    solution: 'A 51-document product design system for a multi-category rental marketplace with trust-first flows.',
-    result: '51 artifacts — cross-category trust journey — measurable success dashboard.',
+    solution: 'A 4-document product design system for a multi-category rental marketplace with trust-first flows.',
+    result: '4 artifacts — cross-category trust journey — measurable success dashboard.',
   },
   {
     id: 'bodygoal',
@@ -123,8 +123,8 @@ export const FEATURED_WORK = [
     variant: 'artifact-warm',
     images: ['/projects/bodygoal/overview.jpg','/projects/bodygoal/brand.jpg','/projects/bodygoal/personas.jpg'],
     problem: 'Wellness apps punish users with streaks, calorie shame and militant tone.',
-    solution: 'A compassion-first wellness platform uniting movement, food, sleep and mind — 26 documents. No guilt, no extremes.',
-    result: '26 artifacts — 4 pillars of wellness — humane experience system.',
+    solution: 'A compassion-first wellness platform uniting movement, food, sleep and mind — 3 documents. No guilt, no extremes.',
+    result: '3 artifacts — 4 pillars of wellness — humane experience system.',
   },
   {
     id: 'lens',
