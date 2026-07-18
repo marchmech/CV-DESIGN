@@ -69,7 +69,7 @@ export const FEATURED_WORK = [
     year: '2024',
     color: '#6C4CF1',
     variant: 'phones-dark',
-    images: ['/projects/loopdesk/01.jpg','/projects/loopdesk/02.jpg','/projects/loopdesk/03.jpg'],
+    images: ['/projects/loopdesk/01.png','/projects/loopdesk/02.png','/projects/loopdesk/03.png'],
     problem: 'Ops teams pulled numbers from 6 tools with no single source of truth.',
     solution: 'A unified mobile-first analytics experience that surfaces churn risk, MRR and channel health.',
     result: '$1.52M ARR pipeline surfaced — 31% reduction in churn risk.',
@@ -82,7 +82,7 @@ export const FEATURED_WORK = [
     year: '2024',
     color: '#F7A13B',
     variant: 'phones-warm',
-    images: ['/projects/halo/01.jpg','/projects/halo/02.jpg','/projects/halo/03.jpg'],
+    images: ['/projects/halo/01.png','/projects/halo/02.png','/projects/halo/03.png'],
     problem: 'Fragmented content across channels with no clear performance narrative.',
     solution: 'Editorial calendar, brand systems and paid + organic playbooks — designed and shipped.',
     result: '+23.5% revenue growth — +18% ROI improvement — 3× engagement.',
@@ -141,8 +141,8 @@ export const FEATURED_WORK = [
   },
 ];
 
-export const HALO_SCREENS = ['/projects/halo/01.jpg','/projects/halo/02.jpg','/projects/halo/03.jpg','/projects/halo/04.jpg','/projects/halo/05.jpg','/projects/halo/06.jpg'];
-export const LOOPDESK_SCREENS = ['/projects/loopdesk/01.jpg','/projects/loopdesk/02.jpg','/projects/loopdesk/03.jpg','/projects/loopdesk/04.jpg','/projects/loopdesk/05.jpg','/projects/loopdesk/06.jpg'];
+export const HALO_SCREENS = ['/projects/halo/01.png','/projects/halo/02.png','/projects/halo/03.png','/projects/halo/04.png','/projects/halo/05.png','/projects/halo/06.png','/projects/halo/07.png','/projects/halo/08.png','/projects/halo/09.png'];
+export const LOOPDESK_SCREENS = ['/projects/loopdesk/01.png','/projects/loopdesk/02.png','/projects/loopdesk/03.png','/projects/loopdesk/04.png','/projects/loopdesk/05.png','/projects/loopdesk/06.png','/projects/loopdesk/07.png','/projects/loopdesk/08.png','/projects/loopdesk/09.png','/projects/loopdesk/10.png'];
 export const QUALLO_SCREENS = ['/projects/quallo/01.jpg','/projects/quallo/02.jpg','/projects/quallo/03.jpg','/projects/quallo/04.jpg'];
 export const QUALLO_DOCS = ['/projects/quallo/overview.jpg','/projects/quallo/brand.jpg','/projects/quallo/personas.jpg'];
 export const BODYGOAL_DOCS = ['/projects/bodygoal/overview.jpg','/projects/bodygoal/brand.jpg','/projects/bodygoal/personas.jpg'];
