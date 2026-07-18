@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, Play, ChartBar, Layout, Megaphone, Camera, Award, Sparkles, Check, Star } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ChartBar, Layout, Megaphone, Camera, Award, Check, Star } from 'lucide-react';
 import HeroPhones from '../components/HeroPhones';
 import { IDENTITY, CREDIBILITY, HIGHLIGHTS, FEATURED_WORK, LAGUPAY_SCREENS, LAGUPAY_STATS, LAGUPAY_STORY, SERVICES, TOOLS, PROCESS, JOURNAL } from '../mock/mock';
 
@@ -55,7 +55,7 @@ const FeaturedCard = ({ w }) => {
             <div className="mt-6 flex flex-wrap gap-2">
               {['Product Design','User Research','Design System','Motion'].map(t => <span key={t} className="chip !bg-white">{t}</span>)}
             </div>
-            <div className="mt-8"><Link to="/work" className="btn-primary">View case study <ArrowUpRight size={15} /></Link></div>
+            <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-primary">View case study <ArrowUpRight size={15} /></Link></div>
           </div>
           <PhoneTrio images={[LAGUPAY_SCREENS.dashboard, LAGUPAY_SCREENS.password, LAGUPAY_SCREENS.cards]} />
         </div>
@@ -79,7 +79,7 @@ const FeaturedCard = ({ w }) => {
               <div><p className="display text-2xl text-grad-p">31%</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Churn cut</p></div>
               <div><p className="display text-2xl text-grad-p">6→1</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Tools unified</p></div>
             </div>
-            <div className="mt-8"><Link to="/work" className="btn-grad">Read case <ArrowUpRight size={15} /></Link></div>
+            <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-grad">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
           <PhoneTrio images={w.images} />
         </div>
@@ -101,7 +101,7 @@ const FeaturedCard = ({ w }) => {
             <div className="mt-6 flex flex-wrap gap-2">
               {['Content strategy','Editorial','Paid + Organic','Community'].map(t => <span key={t} className="chip !bg-white/80">{t}</span>)}
             </div>
-            <div className="mt-8"><Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link></div>
+            <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-primary">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
           <PhoneTrio images={w.images} />
         </div>
@@ -121,11 +121,11 @@ const FeaturedCard = ({ w }) => {
             <p className="text-neutral-400 mt-1">{w.subtitle}</p>
             <p className="mt-6 text-sm text-neutral-300 leading-relaxed max-w-sm">{w.solution}</p>
             <div className="mt-6 grid grid-cols-3 gap-3">
-              <div><p className="display text-2xl">24</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-2xl">7</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
               <div><p className="display text-2xl">5</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Personas</p></div>
               <div><p className="display text-2xl">8</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Core flows</p></div>
             </div>
-            <div className="mt-8"><Link to="/work" className="btn-grad">Read research <ArrowUpRight size={15} /></Link></div>
+            <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-grad">Read research <ArrowUpRight size={15} /></Link></div>
           </div>
           <PhoneTrio images={w.images} />
         </div>
@@ -152,10 +152,10 @@ const FeaturedCard = ({ w }) => {
           </div>
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <div><p className="display text-3xl text-grad-p">51</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-3xl text-grad-p">4</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Documents</p></div>
               <div><p className="display text-3xl text-grad-o">1</p><p className="text-[10px] text-neutral-500 mt-1 uppercase tracking-widest">Design system</p></div>
             </div>
-            <Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
+            <Link to={`/work/${w.id}`} className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </div>
@@ -181,10 +181,10 @@ const FeaturedCard = ({ w }) => {
           </div>
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <div><p className="display text-3xl text-grad-o">26</p><p className="text-[10px] text-neutral-600 mt-1 uppercase tracking-widest">Documents</p></div>
+              <div><p className="display text-3xl text-grad-o">3</p><p className="text-[10px] text-neutral-600 mt-1 uppercase tracking-widest">Documents</p></div>
               <div><p className="display text-3xl text-grad-p">4</p><p className="text-[10px] text-neutral-600 mt-1 uppercase tracking-widest">Pillars</p></div>
             </div>
-            <Link to="/work" className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
+            <Link to={`/work/${w.id}`} className="btn-primary">Read case <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </div>
@@ -199,7 +199,7 @@ const FeaturedCard = ({ w }) => {
         <h3 className="section-title mt-5">{w.title}</h3>
         <p className="text-neutral-500 mt-1">{w.subtitle}</p>
         <p className="mt-6 text-sm text-neutral-600 max-w-xs">{w.result}</p>
-        <div className="mt-6"><Link to="/work" className="btn-ghost !py-2 !px-4 text-sm">Explore series <ArrowRight size={14} /></Link></div>
+        <div className="mt-6"><Link to={`/work/${w.id}`} className="btn-ghost !py-2 !px-4 text-sm">Explore series <ArrowRight size={14} /></Link></div>
       </div>
       <div className="md:col-span-2 grid grid-cols-3 gap-1">
         {[
@@ -325,7 +325,7 @@ const Home = () => {
                 ))}
               </div>
 
-              <div className="mt-10"><Link to="/work" className="btn-primary">Read full case study <ArrowUpRight size={15} /></Link></div>
+              <div className="mt-10"><Link to="/work/lagupay" className="btn-primary">Read full case study <ArrowUpRight size={15} /></Link></div>
             </div>
 
             <div className="lg:col-span-5 relative h-[600px]">

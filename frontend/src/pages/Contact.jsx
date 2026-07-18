@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ArrowRight, Mail, MapPin, Clock } from 'lucide-react';
 import { toast } from 'sonner';
 import { IDENTITY } from '../mock/mock';
+import { api } from '../lib/api';
 
 const SERVICES = ['UX / UI Design', 'Data & Research', 'Marketing Strategy', 'Cinematography', 'Photography', 'Other'];
 const BUDGETS = ['< $2k', '$2k — $5k', '$5k — $15k', '$15k+', 'Not sure yet'];
@@ -12,18 +13,22 @@ const Contact = () => {
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast.error('Please add your name, email and a short message.');
       return;
     }
     setSending(true);
-    setTimeout(() => {
-      setSending(false);
+    try {
+      await api.post('/contact', form);
       toast.success('Message received. I’ll reply within 48 hours.');
       setForm({ name: '', email: '', company: '', service: '', budget: '', message: '' });
-    }, 900);
+    } catch (err) {
+      toast.error('Something went wrong sending that — please email me directly instead.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -62,10 +67,7 @@ const Contact = () => {
           <div className="card p-6">
             <div className="eyebrow">Elsewhere</div>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><a href="#" className="link-line">LinkedIn</a></li>
-              <li><a href="#" className="link-line">Instagram</a></li>
-              <li><a href="#" className="link-line">Behance</a></li>
-              <li><a href="#" className="link-line">Vimeo</a></li>
+              <li><a href={`https://${IDENTITY.linkedin}`} target="_blank" rel="noopener noreferrer" className="link-line">LinkedIn</a></li>
             </ul>
           </div>
         </aside>

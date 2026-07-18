@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { IDENTITY, EXPERIENCE, CERTS, HIGHLIGHTS } from '../mock/mock';
+import { EXPERIENCE, CERTS, HIGHLIGHTS } from '../mock/mock';
 
 const About = () => {
   return (

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
+import { ArrowUpRight, Linkedin } from 'lucide-react';
 import { IDENTITY } from '../mock/mock';
 
 const Footer = () => {
@@ -43,10 +43,7 @@ const Footer = () => {
             <div>
               <p className="text-xs uppercase tracking-widest text-neutral-400 mb-4">Social</p>
               <ul className="space-y-2.5">
-                <li><a href="#" className="link-line inline-flex items-center gap-2"><Linkedin size={14} /> LinkedIn</a></li>
-                <li><a href="#" className="link-line inline-flex items-center gap-2"><Twitter size={14} /> Twitter</a></li>
-                <li><a href="#" className="link-line inline-flex items-center gap-2"><Instagram size={14} /> Instagram</a></li>
-                <li><a href="#" className="link-line inline-flex items-center gap-2"><Github size={14} /> GitHub</a></li>
+                <li><a href={`https://${IDENTITY.linkedin}`} target="_blank" rel="noopener noreferrer" className="link-line inline-flex items-center gap-2"><Linkedin size={14} /> LinkedIn</a></li>
               </ul>
             </div>
           </div>
