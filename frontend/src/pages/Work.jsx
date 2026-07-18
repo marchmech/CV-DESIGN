@@ -38,7 +38,7 @@ const Work = () => {
       <section className="max-w-[1280px] mx-auto px-5 md:px-6 py-10">
         <div className="grid md:grid-cols-2 gap-6">
           {filtered.map((w) => (
-            <div key={w.id} className="card p-6 md:p-8 card-hover overflow-hidden relative" style={{ background: w.id==='quallo' ? '#0A0A0A' : '#fff', color: w.id==='quallo' ? '#fff' : '#0A0A0A' }}>
+            <Link to={`/work/${w.id}`} key={w.id} className="card p-6 md:p-8 card-hover overflow-hidden relative block" style={{ background: w.id==='quallo' ? '#0A0A0A' : '#fff', color: w.id==='quallo' ? '#fff' : '#0A0A0A' }}>
               <div className="flex items-center justify-between text-xs">
                 <span className={`chip ${w.id==='quallo' ? '!bg-white/10 !text-neutral-300 !border-white/10' : ''}`}>{w.category}</span>
                 <span className="uppercase tracking-widest opacity-60">{w.year}</span>
@@ -54,9 +54,9 @@ const Work = () => {
               </div>
               <div className="mt-6 flex flex-wrap gap-6 items-end justify-between">
                 <p className={`text-sm max-w-md ${w.id==='quallo' ? 'text-neutral-400' : 'text-neutral-600'}`}>{w.result}</p>
-                <button className="btn-primary !py-2 !px-4 text-sm">View <ArrowUpRight size={14} /></button>
+                <span className="btn-primary !py-2 !px-4 text-sm">View <ArrowUpRight size={14} /></span>
               </div>
-            </div>
+            </Link>
           ))}
 
           {active === 'All' || active === 'Creative' ? extraArt.map((a) => (

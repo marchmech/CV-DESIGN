@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Work from './pages/Work';
+import ProjectDetail from './pages/ProjectDetail';
 import About from './pages/About';
 import Journal from './pages/Journal';
 import Contact from './pages/Contact';
@@ -18,6 +19,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
+          <Route path="/work/:id" element={<ProjectDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/contact" element={<Contact />} />
