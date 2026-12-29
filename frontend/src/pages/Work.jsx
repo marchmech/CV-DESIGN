@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { FEATURED_WORK, LAGUPAY_SCREENS } from '../mock/mock';
 
 const FILTERS = ['All', 'UX / UI', 'Data', 'Marketing', 'Creative'];
-const mapFilter = { 'UX / UI': 'lagupay', 'Data': 'loopdesk', 'Marketing': 'halo', 'Creative': 'lens' };
+const mapFilter = { 'UX / UI': ['lagupay', 'quallo', 'shukrentals', 'bodygoal'], Data: ['loopdesk'], Marketing: ['halo'], Creative: ['lens'] };
 
 const extraArt = [
   { id: 'photo-1', title: 'Studies in Stillness', category: 'Editorial — Photography', year: '2024', image: 'https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=1200&q=80', color: '#F7A13B' },
@@ -16,7 +16,7 @@ const extraArt = [
 const Work = () => {
   const [active, setActive] = useState('All');
 
-  const filtered = active === 'All' ? FEATURED_WORK : FEATURED_WORK.filter(w => w.id === mapFilter[active]);
+  const filtered = active === 'All' ? FEATURED_WORK : FEATURED_WORK.filter(w => mapFilter[active].includes(w.id));
 
   return (
     <main className="bg-white pt-32 md:pt-40">
@@ -29,7 +29,7 @@ const Work = () => {
       <section className="max-w-[1280px] mx-auto px-5 md:px-6 pb-6">
         <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-neutral-100">
           {FILTERS.map((f) => (
-            <button key={f} onClick={() => setActive(f)} className={`px-4 py-1.5 rounded-full text-sm border transition ${active===f ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white border-neutral-200 hover:border-neutral-900'}`}>{f}</button>
+            <button key={f} aria-pressed={active===f} onClick={() => setActive(f)} className={`px-4 py-1.5 rounded-full text-sm border transition ${active===f ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white border-neutral-200 hover:border-neutral-900'}`}>{f}</button>
           ))}
           <span className="ml-auto text-xs text-neutral-500">{filtered.length} project{filtered.length !== 1 ? 's' : ''}</span>
         </div>
@@ -38,7 +38,7 @@ const Work = () => {
       <section className="max-w-[1280px] mx-auto px-5 md:px-6 py-10">
         <div className="grid md:grid-cols-2 gap-6">
           {filtered.map((w) => (
-            <Link to={`/work/${w.id}`} key={w.id} className="card p-6 md:p-8 card-hover overflow-hidden relative block" style={{ background: w.id==='quallo' ? '#0A0A0A' : '#fff', color: w.id==='quallo' ? '#fff' : '#0A0A0A' }}>
+            <Link to={`/work/${w.id}`} key={w.id} className="cv-archive-item card p-6 md:p-8 card-hover overflow-hidden relative block" style={{ background: w.id==='quallo' ? '#0A0A0A' : '#fff', color: w.id==='quallo' ? '#fff' : '#0A0A0A' }}>
               <div className="flex items-center justify-between text-xs">
                 <span className={`chip ${w.id==='quallo' ? '!bg-white/10 !text-neutral-300 !border-white/10' : ''}`}>{w.category}</span>
                 <span className="uppercase tracking-widest opacity-60">{w.year}</span>
@@ -47,9 +47,7 @@ const Work = () => {
               <p className={`mt-1 ${w.id==='quallo' ? 'text-neutral-400' : 'text-neutral-500'}`}>{w.subtitle}</p>
               <div className="mt-6 aspect-[16/9] rounded-2xl overflow-hidden bg-neutral-50 border border-neutral-100 flex items-center justify-center">
                 {w.id === 'lagupay' && <div className="flex gap-3 py-3"><img src={LAGUPAY_SCREENS.dashboard} className="w-24 rounded-2xl shadow-lg" alt="" /><img src={LAGUPAY_SCREENS.cards} className="w-24 rounded-2xl shadow-lg -mt-3" alt="" /><img src={LAGUPAY_SCREENS.password} className="w-24 rounded-2xl shadow-lg mt-3" alt="" /></div>}
-                {w.id === 'loopdesk' && <div className="w-full p-5"><div className="h-24 flex items-end gap-1">{[30,45,50,65,55,72,68,85,90,78].map((h,i)=>(<div key={i} className="flex-1 rounded-t" style={{height:`${h}%`,background:i%3===0?'#6C4CF1':'#C7B8FB'}}/>))}</div></div>}
-                {w.id === 'halo' && <div className="grid grid-cols-4 gap-2 p-5">{[0,1,2,3].map(i => <div key={i} className="aspect-square rounded-lg" style={{background:`linear-gradient(135deg, ${i%2? '#6C4CF1':'#F7A13B'}, ${i%2? '#8B5CF6':'#FBBF24'})`}} />)}</div>}
-                {w.id === 'quallo' && <p className="display text-8xl text-grad-o">Q.</p>}
+                {w.images.length > 0 && <img src={w.images[0]} alt={w.title} className="w-full h-full object-contain" loading="lazy" />}
                 {w.id === 'lens' && <div className="grid grid-cols-3 gap-1 w-full">{[0,1,2].map(i => <img key={i} src={extraArt[i].image} className="aspect-[3/4] object-cover" alt="" />)}</div>}
               </div>
               <div className="mt-6 flex flex-wrap gap-6 items-end justify-between">
