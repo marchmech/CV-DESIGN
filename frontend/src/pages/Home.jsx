@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, ChartBar, Layout, Megaphone, Camera, Award, Check, Star } from 'lucide-react';
-import HeroPhones from '../components/HeroPhones';
+import ProjectDeck from '../components/ProjectDeck';
 import { IDENTITY, CREDIBILITY, HIGHLIGHTS, FEATURED_WORK, LAGUPAY_SCREENS, LAGUPAY_STATS, LAGUPAY_STORY, SERVICES, TOOLS, PROCESS, JOURNAL } from '../mock/mock';
 
 const ServiceIcon = ({ name }) => {
@@ -46,7 +46,7 @@ const FeaturedCard = ({ w }) => {
       <div className="card p-8 md:p-10 lg:col-span-6 relative overflow-hidden card-hover">
         <div className="glow-purple w-64 h-64 -top-10 -right-10" />
         <div className="glow-orange w-48 h-48 -bottom-10 -left-10" />
-        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+        <div className="relative grid md:grid-cols-2 lg:grid-cols-1 gap-6 items-end">
           <div>
             <span className="chip">{w.category}</span>
             <h3 className="section-title mt-5">{w.title}<span className="text-grad-o">.</span></h3>
@@ -68,7 +68,7 @@ const FeaturedCard = ({ w }) => {
     return (
       <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #0F0B1E 0%, #1A1233 100%)', color: '#fff' }}>
         <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(108,76,241,0.45), transparent 70%)' }} />
-        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+        <div className="relative grid md:grid-cols-2 lg:grid-cols-1 gap-6 items-end">
           <div>
             <span className="chip !bg-white/10 !text-neutral-200 !border-white/10">{w.category}</span>
             <h3 className="section-title mt-5">{w.title}</h3>
@@ -81,7 +81,9 @@ const FeaturedCard = ({ w }) => {
             </div>
             <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-grad">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
-          <PhoneTrio images={w.images} />
+          <Link className="board-preview" to={`/work/${w.id}`} aria-label={`Open ${w.title}`}>
+            {w.images.map((image, i) => <img key={image} src={image} alt={i === 0 ? w.title : ''} loading="lazy" />)}
+          </Link>
         </div>
       </div>
     );
@@ -92,7 +94,7 @@ const FeaturedCard = ({ w }) => {
     return (
       <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: 'linear-gradient(135deg,#FEF6E6 0%, #FDE1C0 100%)' }}>
         <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(247,161,59,0.4), transparent 70%)' }} />
-        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+        <div className="relative grid md:grid-cols-2 lg:grid-cols-1 gap-6 items-end">
           <div>
             <span className="chip !bg-white/80">{w.category}</span>
             <h3 className="section-title mt-5">{w.title}</h3>
@@ -103,7 +105,9 @@ const FeaturedCard = ({ w }) => {
             </div>
             <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-primary">Read case <ArrowUpRight size={15} /></Link></div>
           </div>
-          <PhoneTrio images={w.images} />
+          <Link className="board-preview" to={`/work/${w.id}`} aria-label={`Open ${w.title}`}>
+            {w.images.map((image, i) => <img key={image} src={image} alt={i === 0 ? w.title : ''} loading="lazy" />)}
+          </Link>
         </div>
       </div>
     );
@@ -114,7 +118,7 @@ const FeaturedCard = ({ w }) => {
     return (
       <div className="card p-8 md:p-10 lg:col-span-6 card-hover overflow-hidden relative" style={{ background: '#0A0A0A', color: '#fff' }}>
         <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full" style={{ background: 'radial-gradient(circle, rgba(247,161,59,0.28), transparent 70%)' }} />
-        <div className="relative grid md:grid-cols-2 gap-6 items-end">
+        <div className="relative grid md:grid-cols-2 lg:grid-cols-1 gap-6 items-end">
           <div>
             <span className="chip !bg-white/10 !text-neutral-200 !border-white/10">{w.category}</span>
             <h3 className="section-title mt-5">{w.title}<span className="text-grad-o">.</span></h3>
@@ -127,7 +131,9 @@ const FeaturedCard = ({ w }) => {
             </div>
             <div className="mt-8"><Link to={`/work/${w.id}`} className="btn-grad">Read research <ArrowUpRight size={15} /></Link></div>
           </div>
-          <PhoneTrio images={w.images} />
+          <Link className="board-preview" to={`/work/${w.id}`} aria-label={`Open ${w.title}`}>
+            {w.images.map((image, i) => <img key={image} src={image} alt={i === 0 ? w.title : ''} loading="lazy" />)}
+          </Link>
         </div>
       </div>
     );
@@ -218,17 +224,13 @@ const FeaturedCard = ({ w }) => {
 
 const Home = () => {
   return (
-    <main className="bg-white overflow-hidden">
+    <main className="cv-home bg-white">
       {/* HERO */}
-      <section className="relative pt-32 md:pt-40 pb-16 max-w-[1280px] mx-auto px-5 md:px-6">
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 fade-up">
-            <div className="eyebrow">Digital Strategy — Design • Data • Story</div>
-            <h1 className="display text-[8.4vw] md:text-[5vw] lg:text-[4.4vw] mt-6 leading-[1.02]">
-              Creating <span className="text-grad-p">digital experiences</span><br />
-              through design, <span className="italic-serif text-grad-o">data</span><br />
-              &amp; storytelling.
-            </h1>
+      <section className="cv-intro">
+        <div className="cv-intro-grid">
+          <div className="cv-copy fade-up">
+            <div className="cv-role">{IDENTITY.role}</div>
+            <h1>Creating <span>digital</span> <span>experiences</span> through design, <em>data</em> &amp; storytelling.</h1>
             <p className="mt-6 text-lg text-neutral-500 max-w-lg leading-relaxed">{IDENTITY.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/work" className="btn-primary">View work <ArrowUpRight size={15} /></Link>
@@ -240,9 +242,7 @@ const Home = () => {
               <span>Trusted by 15+ teams &amp; studios</span>
             </div>
           </div>
-          <div className="lg:col-span-5 fade-up fade-up-2">
-            <HeroPhones />
-          </div>
+          <ProjectDeck />
         </div>
       </section>
 
@@ -283,7 +283,7 @@ const Home = () => {
           </div>
           <Link to="/work" className="btn-ghost !py-2 !px-4 text-sm">View archive <ArrowRight size={14} /></Link>
         </div>
-        <div className="grid lg:grid-cols-12 gap-6">
+        <div className="cv-projects grid lg:grid-cols-12 gap-6">
           {FEATURED_WORK.map((w, i) => (<FeaturedCard key={w.id} w={w} index={i} />))}
         </div>
       </section>
