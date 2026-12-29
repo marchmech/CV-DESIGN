@@ -2,18 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useProject } from '../hooks/useProjects';
-import { LAGUPAY_SCREENS } from '../mock/mock';
+import { FEATURED_WORK, HALO_SCREENS, LOOPDESK_SCREENS, QUALLO_SCREENS, QUALLO_DOCS, BODYGOAL_DOCS, SHUKR_DOCS, LAGUPAY_SCREENS } from '../mock/mock';
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const { data: project, isLoading, isError } = useProject(id);
+  const { data, isLoading, isError } = useProject(id);
+  const project = data?.id === id ? data : FEATURED_WORK.find(item => item.id === id);
   const [openIndex, setOpenIndex] = useState(null);
 
-  const gallery = project
-    ? (project.images && project.images.length > 0
-        ? project.images
-        : (project.id === 'lagupay' ? Object.values(LAGUPAY_SCREENS) : []))
-    : [];
+  const documents = { halo: HALO_SCREENS, loopdesk: LOOPDESK_SCREENS, quallo: [...QUALLO_SCREENS, ...QUALLO_DOCS], bodygoal: BODYGOAL_DOCS, shukrentals: SHUKR_DOCS, lagupay: Object.values(LAGUPAY_SCREENS) };
+  const gallery = [...new Set([...(project?.images || []), ...(documents[id] || [])])];
+  const wide = id === 'halo' || id === 'loopdesk';
 
   useEffect(() => {
     if (openIndex === null) return;
@@ -30,7 +29,7 @@ const ProjectDetail = () => {
     };
   }, [openIndex, gallery.length]);
 
-  if (isError) {
+  if (!project && (isError || !isLoading)) {
     return (
       <main className="bg-white pt-40 pb-24 max-w-[1280px] mx-auto px-5 md:px-6 text-center">
         <h1 className="section-title-lg">Project not found.</h1>
@@ -42,7 +41,7 @@ const ProjectDetail = () => {
     );
   }
 
-  if (isLoading || !project) {
+  if (!project) {
     return (
       <main className="bg-white pt-40 pb-24 max-w-[1280px] mx-auto px-5 md:px-6">
         <div className="animate-pulse space-y-6">
@@ -75,13 +74,13 @@ const ProjectDetail = () => {
 
       {gallery.length > 0 && (
         <section className="max-w-[1280px] mx-auto px-5 md:px-6 pb-16">
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className={wide ? "grid md:grid-cols-2 gap-6" : "grid md:grid-cols-3 gap-4"}>
             {gallery.map((src, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => setOpenIndex(i)}
-                className="rounded-2xl overflow-hidden border border-neutral-100 shadow-sm aspect-[3/4] bg-neutral-50 group relative flex items-center justify-center p-4 text-left"
+                className={`cv-archive-item rounded-2xl overflow-hidden border border-neutral-100 shadow-sm ${wide ? "aspect-[3/2]" : "aspect-[3/4]"} bg-neutral-50 group relative flex items-center justify-center p-4 text-left`}
               >
                 <img src={src} alt={`${project.title} artifact ${i + 1}`} className="max-w-full max-h-full object-contain drop-shadow-sm transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
                 <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
